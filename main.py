@@ -17,7 +17,7 @@ def validate_entry(text: str) -> None:
     if not 1 <= len(text) <= 16:
         raise ValueError("entry must contain 1 to 16 characters")
     if not text.strip():
-        raise ValueError("entry must not be only whitespace")
+        raise ValueError("entry must contain at least one non-whitespace character")
     if text != text.strip():
         raise ValueError("entry must not have leading or trailing whitespace")
     if "\n" in text or "\r" in text:
